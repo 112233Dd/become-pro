@@ -25,19 +25,19 @@ const winterProgram = {
     "title": "Въведение в програмата",
     "src": "/winter-program/media/sample-2025-introduction.webp",
     "thumb": "/winter-program/media/thumb-sample-2025-introduction.webp",
-    "alt": "Въведение в програмата — страница от зимната програма за 2025 г."
+    "alt": "Въведение в програмата — примерна страница от предишно издание"
   },
   {
-    "title": "Как да следваш тренировката",
+    "title": "Как да следваш тренировките",
     "src": "/winter-program/media/sample-2025-reading.webp",
     "thumb": "/winter-program/media/thumb-sample-2025-reading.webp",
-    "alt": "Как да следваш тренировката — страница от зимната програма за 2025 г."
+    "alt": "Как да следваш тренировките — примерна страница от предишно издание"
   },
   {
     "title": "Примерен седмичен план",
     "src": "/winter-program/media/sample-2025-week.webp",
     "thumb": "/winter-program/media/thumb-sample-2025-week.webp",
-    "alt": "Примерен седмичен план — страница от зимната програма за 2025 г."
+    "alt": "Примерен седмичен план — примерна страница от предишно издание"
   }
 ],
   tracks: [
