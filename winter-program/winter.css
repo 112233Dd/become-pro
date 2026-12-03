@@ -223,3 +223,13 @@ dialog form { position:sticky; top:0; }
  footer { padding-bottom:calc(85px + env(safe-area-inset-bottom)); }
  html { scroll-padding-bottom:80px; }
 }
+
+#reviews.online-squad { width:min(1150px,calc(100% - clamp(36px,6vw,80px))); }
+.squad-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,28px); margin-top:28px; }
+.squad-grid article { overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+.squad-grid img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 25%; }
+.squad-grid article > div { padding:clamp(16px,1.8vw,25px); }
+.squad-grid h3 { font-size:clamp(21px,2vw,27px); }
+.squad-grid p { margin-top:5px; color:var(--ice); }
+.squad-grid ul { padding-inline-start:1.15em; margin:12px 0 0; }
+@media (max-width:680px) { .squad-grid { grid-template-columns:1fr; } }
