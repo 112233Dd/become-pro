@@ -168,7 +168,11 @@ const validateProgramAccessLinks = (programs = []) =>
   programs.filter((program) => {
     try {
       const url = new URL(program.programLink || "");
-      return url.hostname.includes("drive.google.com");
+      const googleDrive = url.hostname === "drive.google.com";
+      const winterPdf = program.id === winterConfig.productId &&
+        url.hostname === "becomeprofootball.com" &&
+        url.pathname === "/winter-program/files/winter-program-full-pack.pdf";
+      return url.protocol === "https:" && (googleDrive || winterPdf);
     } catch {
       return false;
     }

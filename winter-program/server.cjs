@@ -2,7 +2,8 @@ const config = require("./config");
 
 function winterOrder(metadata) {
   const url = new URL(process.env.WINTER_PDF_URL);
-  if (url.protocol !== "https:" || url.hostname !== "drive.google.com") throw new Error("Missing winter delivery configuration.");
+  const firstPartyPdf = url.hostname === "becomeprofootball.com" && url.pathname === "/winter-program/files/winter-program-full-pack.pdf";
+  if (url.protocol !== "https:" || !firstPartyPdf) throw new Error("Missing winter delivery configuration.");
   const cents = Number(metadata.winterPriceMinor);
   if (!Number.isSafeInteger(cents) || cents <= 0) throw new Error("Missing winter order amount.");
   return { id: config.productId, name: config.name, priceCents: cents, price: cents / 100, programLink: url.href };

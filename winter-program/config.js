@@ -18,7 +18,7 @@ const winterProgram = {
     return {launch, until, price: priced ? price : null, sessionWindow};
   },
   salesEnabled: true,
-  delivery: "След потвърдено плащане получаваш линк към PDF файла „ЗИМНА ПРОГРАМА 2025“ на екрана и по имейл.",
+  delivery: "След потвърдено плащане получаваш достъп до PDF файла на екрана. Изпращаме линк и на имейла, използван при плащането.",
   // Approved sample images only: { title, src, alt }.
   previews: [
   {

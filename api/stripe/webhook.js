@@ -292,7 +292,7 @@ const ensureFulfillmentPayload = async ({ programs, session }) => {
   if (validPrograms.length !== programs.length) {
     await logAdminEvent({
       event: "fulfillment_access_link_missing",
-      message: "Purchased program is missing a valid Google Drive access link. Fulfillment email was not sent.",
+      message: "Purchased program is missing a valid access link. Fulfillment email was not sent.",
       stripeSessionId: session.id,
       metadata: {
         programs: programs.map((program) => ({
@@ -392,7 +392,7 @@ const beginDelivery = async ({ sessionId, channel }) => {
       stripeSessionId: sessionId,
       metadata: { channel, error: error.message },
     });
-    return { shouldSend: true, tracked: false };
+    throw error;
   }
 };
 
@@ -498,6 +498,57 @@ const sendFulfillmentEmails = async ({ programs, customer, session }) => {
   return { customer: customerResult.value, admin: adminResult.status === "fulfilled" ? adminResult.value : null };
 };
 
+const fulfillPaidCheckout = async ({ session, origin }) => {
+  if (session.payment_status !== "paid") return { status: "unpaid" };
+  const programs = await programsFromSession(session);
+  const customer = customerFromSession(session);
+  if (!(await ensureFulfillmentPayload({ programs, session }))) return { status: "missing_access" };
+
+  if (hasSupabaseAdmin()) {
+    try {
+      await upsertOrders({
+        programs,
+        customer,
+        status: "paid",
+        sessionId: session.id,
+        paymentIntentId: session.payment_intent || null,
+        attribution: attributionFromMetadata(session.metadata || {}),
+      });
+    } catch (persistenceError) {
+      console.error("Paid order persistence failed:", persistenceError);
+      await logAdminEvent({
+        level: "error",
+        event: "paid_order_persistence_failed",
+        message: "The payment succeeded, but the paid order could not be saved before fulfillment.",
+        stripeSessionId: session.id,
+        metadata: { error: persistenceError.message, programIds: programs.map((program) => program.id) },
+      });
+    }
+  }
+
+  try {
+    await trackCompletedPurchase({ session, programs, origin });
+  } catch (analyticsError) {
+    console.error("Purchase analytics failed:", analyticsError);
+    await logAdminEvent({
+      level: "error",
+      event: "purchase_analytics_failed",
+      message: "Paid landing-page order could not be added to landing analytics.",
+      stripeSessionId: session.id,
+      metadata: { programIds: programs.map((program) => program.id), error: analyticsError.message },
+    });
+  }
+
+  try {
+    await sendFulfillmentEmails({ programs, customer, session });
+    return { status: "delivered" };
+  } catch (emailError) {
+    console.error("Fulfillment email failed", emailError);
+    await markDeliveryFailed({ programs, customer, session, reason: "email_delivery_failed", error: emailError });
+    return { status: "delivery_failed" };
+  }
+};
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -511,64 +562,8 @@ module.exports = async (req, res) => {
 
     if (event.type === "checkout.session.completed") {
       const session = event.data.object;
-      if (session.metadata?.programId === winterConfig.productId && session.payment_status !== "paid") return sendJson(res, 200, { received: true });
-      const programs = await programsFromSession(session);
-      const customer = customerFromSession(session);
-
-      if (!(await ensureFulfillmentPayload({ programs, session }))) {
-        return sendJson(res, 200, { received: true });
-      }
-
-      if (hasSupabaseAdmin()) {
-        try {
-          await upsertOrders({
-            programs,
-            customer,
-            status: "paid",
-            sessionId: session.id,
-            paymentIntentId: session.payment_intent || null,
-            attribution: attributionFromMetadata(session.metadata || {}),
-          });
-        } catch (persistenceError) {
-          console.error("Paid order persistence failed:", persistenceError);
-          await logAdminEvent({
-            level: "error",
-            event: "paid_order_persistence_failed",
-            message: "The payment succeeded, but the paid order could not be saved before fulfillment.",
-            stripeSessionId: session.id,
-            metadata: { error: persistenceError.message, programIds: programs.map((program) => program.id) },
-          });
-        }
-      }
-
-      try {
-        await trackCompletedPurchase({
-          session,
-          programs,
-          origin: getOrigin(req),
-        });
-      } catch (analyticsError) {
-        console.error("Purchase analytics failed:", analyticsError);
-        await logAdminEvent({
-          level: "error",
-          event: "purchase_analytics_failed",
-          message: "Paid landing-page order could not be added to landing analytics.",
-          stripeSessionId: session.id,
-          metadata: { programIds: programs.map((program) => program.id), error: analyticsError.message },
-        });
-      }
-
-      try {
-        await sendFulfillmentEmails({ programs, customer, session });
-      } catch (emailError) {
-        console.error("Fulfillment email failed", emailError);
-        await markDeliveryFailed({
-          programs,
-          customer,
-          session,
-          reason: "email_delivery_failed",
-          error: emailError,
-        });
+      const result = await fulfillPaidCheckout({ session, origin: getOrigin(req) });
+      if (result.status === "delivery_failed") {
         return sendJson(res, 500, { error: "Customer access email delivery failed. Stripe will retry the webhook." });
       }
     }
@@ -614,6 +609,8 @@ module.exports = async (req, res) => {
     return sendJson(res, 400, { error: error.message || "Webhook failed." });
   }
 };
+
+module.exports.fulfillPaidCheckout = fulfillPaidCheckout;
 
 module.exports._test = {
   buildCustomerEmailHtml,

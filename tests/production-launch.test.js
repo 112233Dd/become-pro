@@ -328,13 +328,13 @@ test("checkout still tolerates pending-order persistence failures when enabled",
 
 test("paid-order persistence failure does not block fulfillment email", () => {
   const webhook = read("api/stripe/webhook.js");
-  const completedBlock =
-    webhook.match(/if \(event\.type === "checkout\.session\.completed"\) \{[\s\S]*?\n    \}/)?.[0] || "";
+  const completedBlock = webhook.match(/const fulfillPaidCheckout = async[\s\S]*?\n};/)?.[0] || "";
 
   assert.match(completedBlock, /catch\s*\(persistenceError\)/);
   assert.match(completedBlock, /console\.error\(\s*"Paid order persistence failed:"/);
   assert.match(completedBlock, /paid_order_persistence_failed/);
   assert.match(completedBlock, /await sendFulfillmentEmails/);
+  assert.match(webhook, /const result = await fulfillPaidCheckout/);
 });
 
 test("admin orders fall back to Stripe when the Supabase table is unavailable", () => {

@@ -15,7 +15,7 @@ test("winter uses a server-priced Stripe item and the approved PDF", async t => 
   assert.throws(()=>winterSelection(10,now));
   delete process.env.WINTER_PDF_URL;
   assert.throws(()=>winterSelection(50,now));
-  process.env.WINTER_PDF_URL="https://drive.google.com/file/d/test/view";
+  process.env.WINTER_PDF_URL="https://becomeprofootball.com/winter-program/files/winter-program-full-pack.pdf";
   process.env.STRIPE_SECRET_KEY="test";
   const program = winterSelection(50,now);
   let body;
@@ -33,6 +33,8 @@ test("winter uses a server-priced Stripe item and the approved PDF", async t => 
   assert.equal(body.get("expires_at"),String((Date.parse(config.launchEndsAt)+1000)/1000));
   assert.equal(winterOrder({winterPriceMinor:"50"}).programLink,process.env.WINTER_PDF_URL);
   assert.equal(body.toString().includes(encodeURIComponent(process.env.WINTER_PDF_URL)),false);
+  process.env.WINTER_PDF_URL="https://other.example.com/program.pdf";
+  assert.throws(()=>winterOrder({winterPriceMinor:"50"}), /delivery configuration/);
 });
 
 test("winter launch ends at Sofia midnight and never falls back to a launch price", async () => {

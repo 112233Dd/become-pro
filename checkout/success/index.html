@@ -1,95 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bg">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>Успешна покупка | Become Pro</title>
-    <meta name="description" content="Онлайн футболни програми и индивидуални тренировки за футболисти." />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#050505" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Become Pro" />
-    <meta property="og:title" content="Become Pro" />
-    <meta property="og:description" content="Онлайн футболни програми и индивидуални тренировки за футболисти." />
-    <meta property="og:image" content="https://becomeprofootball.com/assets/og-image.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Become Pro" />
-    <meta name="twitter:description" content="Онлайн футболни програми и индивидуални тренировки за футболисти." />
-    <meta name="twitter:image" content="https://becomeprofootball.com/assets/og-image.png" />
-    <link rel="canonical" href="https://becomeprofootball.com/checkout/success" />
-
-<link rel="stylesheet" href="../../styles.min.css" />
+  <meta name="theme-color" content="#0b0d0b" />
+  <title>Твоята покупка | Become Pro</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <style>
+    :root { color-scheme: dark; font-family: Inter, Arial, sans-serif; background: #0b0d0b; color: #f7f7f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 10%, #27311b 0, #111510 32%, #0b0d0b 70%); }
+    a { color: inherit; }
+    .topbar { max-width: 1160px; margin: auto; padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-size: 15px; font-weight: 900; letter-spacing: .08em; }
+    .brand img { width: 40px; height: 40px; object-fit: contain; }
+    .toplink { color: #c3cabe; text-decoration: none; font-size: 14px; }
+    .toplink:hover, .help a:hover { color: #e7ff73; }
+    main { max-width: 780px; margin: 7vh auto 0; padding: 0 24px 80px; }
+    .card { position: relative; overflow: hidden; border: 1px solid #39442b; border-radius: 28px; background: linear-gradient(155deg, #1d2419, #151914 55%, #111410); padding: clamp(28px, 6vw, 58px); box-shadow: 0 28px 80px #0007; }
+    .card::before { content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%; top: -135px; right: -80px; background: #bbed45; filter: blur(80px); opacity: .25; pointer-events: none; }
+    .check { display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid #99c83c; border-radius: 18px; background: #c4f15b; color: #17200d; font-size: 30px; font-weight: 800; }
+    .eyebrow { margin: 30px 0 12px; color: #c4f15b; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 600px; font-size: clamp(33px, 6vw, 52px); line-height: 1.08; letter-spacing: -.045em; }
+    .lead { max-width: 580px; margin: 20px 0 0; color: #cbd1c4; font-size: 17px; line-height: 1.65; }
+    .purchase { margin: 34px 0 0; padding: 22px 24px; border: 1px solid #3a4434; border-radius: 18px; background: #20271d; }
+    .purchase-label { margin: 0 0 8px; color: #a4af9b; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+    .purchase-name { margin: 0; font-size: 20px; font-weight: 800; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 11px; font-size: 14px; font-weight: 800; text-align: center; text-decoration: none; }
+    .primary { background: #c4f15b; color: #17200d; }
+    .primary:hover { background: #deff94; }
+    .secondary { border: 1px solid #56624e; color: #f5f7f0; }
+    .secondary:hover { border-color: #c4f15b; }
+    .delivery { margin-top: 30px; padding-top: 22px; border-top: 1px solid #39442f; color: #b7c1af; font-size: 14px; line-height: 1.6; }
+    .help { max-width: 650px; margin: 24px auto 0; color: #9ea99b; text-align: center; font-size: 13px; line-height: 1.6; }
+    .help a { color: #d7edaf; }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) { .topbar { padding: 20px; } main { margin-top: 4vh; padding: 0 16px 48px; } .card { border-radius: 22px; } .actions { flex-direction: column; } .button { width: 100%; } }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Become Pro начало">
-      <span class="brand-mark"><img src="../../assets/becomepro-logo-compact.webp" alt="Become Pro logo" /></span>
-      <strong>BECOME PRO</strong>
-    </a>
-    <nav class="main-nav" aria-label="Основна навигация">
-      <a href="/programs">Програми</a>
-      <a href="/individual-training">Индивидуални тренировки</a>
-      <a href="/coach">За треньора</a>
-      <a href="/players">Играчи</a>
-      <a href="/faq">Често задавани въпроси</a>
-      <a href="/contact">Контакти</a>
-    </nav>
-    <div class="header-actions"><a class="header-cta" href="/programs#programs">Виж още програми</a></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Become Pro начало"><img src="/assets/becomepro-logo-compact.webp" alt="" />BECOME PRO</a>
+    <a class="toplink" href="/programs">Всички програми ↗</a>
   </header>
-    <div class="mobile-quick-actions" role="navigation" aria-label="Бързи действия">
-      <a href="/programs#programs">Програми</a>
-      <a href="/individual-training">Тренировка</a>
-    </div>
-
-  <main class="payment-result section-dark">
-    <section class="payment-card reveal">
+  <main>
+    <section class="card" aria-live="polite">
+      <div class="check" aria-hidden="true">✓</div>
       <p class="eyebrow" data-payment-eyebrow>Проверка на плащането</p>
-      <h1 data-payment-title>Проверяваме покупката...</h1>
-      <p data-payment-message>Моля, изчакай за момент, докато потвърдим плащането със Stripe.</p>
-      <div class="payment-actions">
-        <a class="btn btn-primary" href="#" data-program-access hidden>Отвори програмата</a>
-        <a class="btn btn-primary" href="/programs#programs">Виж още програми</a>
-        <a class="btn btn-secondary" href="/contact">Свържи се с нас</a>
+      <h1 data-payment-title>Проверяваме покупката…</h1>
+      <p class="lead" data-payment-message>Потвърждаваме плащането със Stripe. Това отнема само момент.</p>
+      <div class="purchase" data-purchase hidden>
+        <p class="purchase-label">Твоята програма</p>
+        <p class="purchase-name" data-program-name></p>
       </div>
+      <div class="actions">
+        <a class="button primary" href="#" data-program-access hidden target="_blank" rel="noopener">Отвори програмата ↗</a>
+        <a class="button secondary" href="/programs">Разгледай още програми</a>
+      </div>
+      <p class="delivery" data-delivery-status hidden></p>
     </section>
+    <p class="help">Имаш въпрос за поръчката? Пиши на <a href="mailto:become.pro2024@gmail.com">become.pro2024@gmail.com</a>.</p>
   </main>
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const sessionId = params.get("session_id");
+    const sessionId = new URLSearchParams(location.search).get("session_id");
     const eyebrow = document.querySelector("[data-payment-eyebrow]");
     const title = document.querySelector("[data-payment-title]");
     const message = document.querySelector("[data-payment-message]");
     const accessLink = document.querySelector("[data-program-access]");
+    const delivery = document.querySelector("[data-delivery-status]");
+    const request = async (method = "GET") => {
+      const response = await fetch(`/api/checkout-session?session_id=${encodeURIComponent(sessionId)}`, { method });
+      if (!response.ok) throw new Error("Не успяхме да проверим поръчката в момента.");
+      return response.json();
+    };
     const showError = (text) => {
-      eyebrow.textContent = "Плащането не е потвърдено";
+      eyebrow.textContent = "Нужна е проверка";
       title.textContent = "Не успяхме да потвърдим покупката.";
       message.textContent = text;
     };
-    if (sessionId) {
-      fetch(`/api/checkout-session?session_id=${encodeURIComponent(sessionId)}`)
-        .then((response) => response.ok ? response.json() : Promise.reject(new Error("Невалидна или изтекла Stripe сесия.")))
-        .then((data) => {
-          if (data?.paymentStatus !== "paid") {
-            eyebrow.textContent = "Плащането се обработва";
-            title.textContent = "Все още очакваме потвърждение.";
-            message.textContent = "Не затваряй страницата. Провери отново след кратко изчакване или се свържи с нас, ако сумата е начислена.";
-            return;
-          }
-          eyebrow.textContent = "Успешно плащане";
-          title.textContent = "Покупката е успешна. Благодарим ти!";
-          message.textContent = `Достъпът до ${data.programName || "закупената програма"} е готов. Изпратихме линк и на имейла, използван при плащането.`;
-          if (data.accessUrl) {
-            accessLink.href = data.accessUrl;
-            accessLink.hidden = false;
-          }
-        })
-        .catch((error) => showError(error.message || "Провери линка или се свържи с нас за съдействие."));
+    const showDelivery = (status) => {
+      delivery.hidden = false;
+      delivery.textContent = status === "delivered"
+        ? "Изпратихме линка на имейла от плащането. Ако не го виждаш, провери и папка „Спам“."
+        : status === "failed"
+          ? "Програмата е достъпна с бутона по-горе. Възникна проблем с имейла; пиши ни и ще помогнем."
+          : "Програмата е достъпна с бутона по-горе. Имейлът с линка още се обработва.";
+    };
+    if (!sessionId) {
+      showError("Липсва номер на Stripe поръчка. Ако си платил, свържи се с нас за проверка.");
     } else {
-      showError("В адреса липсва Stripe сесия. Ако си направил плащане, свържи се с нас за проверка.");
+      request().then(async (data) => {
+        if (data.paymentStatus !== "paid") {
+          eyebrow.textContent = "Плащането се обработва";
+          title.textContent = "Очакваме потвърждение.";
+          message.textContent = "Провери отново след малко. Ако сумата е начислена, свържи се с нас.";
+          return;
+        }
+        eyebrow.textContent = "Плащането е успешно";
+        title.textContent = "Благодарим ти! Програмата е твоя.";
+        message.textContent = "Можеш да започнеш веднага. Запази тази страница, за да се върнеш към програмата по всяко време.";
+        document.querySelector("[data-program-name]").textContent = data.programId === "winter-program-2026-27" ? "Зимна програма · Full Pack" : data.programName || "Become Pro програма";
+        document.querySelector("[data-purchase]").hidden = false;
+        if (data.accessUrl) {
+          accessLink.href = data.accessUrl;
+          accessLink.hidden = false;
+        }
+        if (data.programId === "winter-program-2026-27") {
+          showDelivery(data.deliveryStatus);
+          try { data = await request("POST"); showDelivery(data.deliveryStatus); }
+          catch (_) { showDelivery("processing"); }
+        } else {
+          showDelivery("processing");
+        }
+      }).catch((error) => showError(error.message));
     }
   </script>
 </body>
