@@ -18,7 +18,8 @@ function winterSelection(expectedPrice, now = Date.now()) {
     ...program,
     description:"Четириседмична футболна подготовка и включени бонуси.",
     image:"/winter-program/media/campaign.webp",
-    winterExpiresAt:offer.launch ? Math.min(Math.floor(now/1000) + 86399, offer.until/1000) : null,
+    // Stripe requires at least 30 minutes for a hosted session, even near the campaign deadline.
+    winterExpiresAt:offer.launch ? Math.min(Math.floor(now/1000) + 86399, Math.max(Math.floor(now/1000) + 1805, offer.until/1000)) : null,
   };
 }
 module.exports = {config, winterOrder, winterSelection};
