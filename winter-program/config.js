@@ -4,7 +4,7 @@ const winterProgram = {
   name: "Become Pro — Winter Program 2026/27",
   weeks: 4,
   currency: "EUR",
-  priceMinor: 4499,
+  priceMinor: 50,
   regularPriceMinor: null,
   launchEndsAt: "2026-12-15T23:59:59+02:00",
   timeZone: "Europe/Sofia",
