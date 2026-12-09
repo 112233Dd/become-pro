@@ -63,8 +63,21 @@
     </section>
     <p class="help">Имаш въпрос за поръчката? Пиши на <a href="mailto:become.pro2024@gmail.com">become.pro2024@gmail.com</a>.</p>
   </main>
+  <script src="/winter-program/meta.js"></script>
   <script>
-    const sessionId = new URLSearchParams(location.search).get("session_id");
+    const sessionId = new URLSearchParams(location.search).get("session_id") || history.state?.winterSessionId;
+    async function trackWinterPurchase(data) {
+      if (data.purchaseValue === null || typeof data.purchaseValue !== "number") return;
+      if (localStorage.getItem("bp_marketing_consent") !== "granted" || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sessionId));
+      const eventID = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+      const key = "bp_meta_purchase_" + eventID;
+      if (localStorage.getItem(key)) return;
+      // Keep the Stripe session out of the URL seen by the pixel.
+      history.replaceState({ ...history.state, winterSessionId: sessionId }, "", location.pathname);
+      window.winterMetaTrack?.("Purchase", { value: data.purchaseValue, currency: "EUR", content_ids: [data.programId] }, { eventID });
+      localStorage.setItem(key, "1");
+    }
     const eyebrow = document.querySelector("[data-payment-eyebrow]");
     const title = document.querySelector("[data-payment-title]");
     const message = document.querySelector("[data-payment-message]");
@@ -108,6 +121,7 @@
           accessLink.hidden = false;
         }
         if (data.programId === "winter-program-2026-27") {
+          trackWinterPurchase(data).catch(() => {});
           showDelivery(data.deliveryStatus);
           try { data = await request("POST"); showDelivery(data.deliveryStatus); }
           catch (_) { showDelivery("processing"); }

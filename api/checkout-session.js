@@ -56,6 +56,7 @@ module.exports = async (req, res) => {
       id: session.id,
       paymentStatus,
       deliveryStatus,
+      purchaseValue: isWinter && paymentStatus === "paid" && session.currency === "eur" && Number.isSafeInteger(session.amount_total) ? session.amount_total / 100 : null,
       programId: program?.id || session.metadata?.programId || "",
       programName: session.metadata?.programName || "",
       accessUrl: paymentStatus === "paid" ? program?.programLink || "" : "",
